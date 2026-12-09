@@ -13,7 +13,7 @@ Il analyse vos Pull Requests GitHub (ou vos diffs Git locaux), détecte les fail
 ## Fonctionnalités clés
 
 - **Revue GitHub native clé en main** : GitHub Action composite (`action.yml`) prête à l'emploi en 10 lignes de YAML.
-- **Propulsé par Gemini API par défaut** : fonctionne immédiatement avec votre `GEMINI_API_KEY` (`gemini-2.5-flash` ou `gemini-2.5-pro`), et reste compatible multi-LLM via LiteLLM (OpenAI, Anthropic, Ollama, OpenRouter).
+- **Propulsé par Gemini API par défaut** : fonctionne immédiatement avec votre `GEMINI_API_KEY` (`gemini-flash-latest` ou `gemini-pro-latest`), et reste compatible multi-LLM via LiteLLM (OpenAI, Anthropic, Ollama, OpenRouter).
 - **Commentaires inline précis & suggestions GitHub** : numérotation automatique des lignes de diff (`[L<n>]`), vérification du contexte fichier avant d'affirmer un bug, blocs ```` ```suggestion ```` applicables en 1 clic, et repli automatique en cas d'erreur HTTP 422.
 - **Revue incrémentale & commentaire sticky** : mémorise le dernier commit analysé (`<!-- pr-sentinel-sha:... -->`) pour ne pas répéter les mêmes remarques ni gaspiller de tokens si rien n'a changé.
 - **Outils d'analyse statique intégrés** :
@@ -77,7 +77,7 @@ jobs:
         with:
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          model: gemini-2.5-flash
+          model: gemini-flash-latest
           language: fr
 ```
 
@@ -181,7 +181,7 @@ custom_rules:
 | Variable | Obligatoire | Défaut | Description |
 |---|---|---|---|
 | `GEMINI_API_KEY` | oui (Gemini) | — | Clé API Google Gemini (propagée automatiquement à ADK) |
-| `LLM_MODEL` | non | `gemini-2.5-flash` | Modèle Gemini (`gemini-2.5-pro`) ou identifiant LiteLLM |
+| `LLM_MODEL` | non | `gemini-flash-latest` | Modèle Gemini (`gemini-flash-latest`, `gemini-pro-latest`) ou identifiant LiteLLM |
 | `LLM_API_BASE` | non | — | URL d'un endpoint OpenAI-compatible / Ollama (active LiteLLM) |
 | `LLM_API_KEY` | non | — | Clé API pour les fournisseurs LiteLLM |
 | `LLM_TEMPERATURE` | non | `0.2` | Température de génération |

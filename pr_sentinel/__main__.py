@@ -37,7 +37,7 @@ def _build_parser() -> argparse.ArgumentParser:
     review_p.add_argument("pr_number", type=int, help="Pull Request number")
     review_p.add_argument("--dry-run", action="store_true", help="Do not post comments to GitHub")
     review_p.add_argument("--output", "-o", help="Write final report to a Markdown file")
-    review_p.add_argument("--model", help="Override LLM_MODEL (e.g. gemini-2.5-pro)")
+    review_p.add_argument("--model", help="Override LLM_MODEL (e.g. gemini-pro-latest)")
     review_p.add_argument("--lang", help="Override REVIEW_LANGUAGE (e.g. fr, en)")
 
     local_p = sub.add_parser("local", help="Review local git changes")

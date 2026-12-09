@@ -16,9 +16,9 @@ inputs:
     required: false
     default: ${{ github.token }}
   model:
-    description: "Model name (e.g., gemini-2.5-flash, gemini-2.5-pro, or LiteLLM provider/model)."
+    description: "Model name (e.g., gemini-flash-latest, gemini-3.5-flash, gemini-pro-latest, or LiteLLM provider/model)."
     required: false
-    default: "gemini-2.5-flash"
+    default: "gemini-flash-latest"
   language:
     description: "Review output language (e.g., fr, en)."
     required: false

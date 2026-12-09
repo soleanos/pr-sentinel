@@ -6,7 +6,7 @@ on:
       model:
         required: false
         type: string
-        default: "gemini-2.5-flash"
+        default: "gemini-flash-latest"
       language:
         required: false
         type: string
