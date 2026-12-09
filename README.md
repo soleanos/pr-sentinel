@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run PR Sentinel
-        uses: <VOTRE_COMPTE_GITHUB>/pr-sentinel@main
+        uses: soleanos/pr-sentinel@main
         with:
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -81,7 +81,7 @@ jobs:
           language: fr
 ```
 
-> Remplacez `<VOTRE_COMPTE_GITHUB>` par votre nom d'utilisateur ou organisation GitHub hébergeant `pr-sentinel`.
+> Remplacez `soleanos` par votre nom d'utilisateur ou organisation GitHub hébergeant `pr-sentinel`.
 > Astuce : utilisez le projet compagnon **`pr-sentinel-demo`** pour tester immédiatement ce workflow sur une vraie Pull Request !
 
 ---
@@ -91,7 +91,7 @@ jobs:
 ### Installation
 
 ```bash
-git clone https://github.com/<VOTRE_COMPTE_GITHUB>/pr-sentinel.git
+git clone https://github.com/soleanos/pr-sentinel.git
 cd pr-sentinel
 python -m venv .venv
 # Linux / macOS : source .venv/bin/activate
