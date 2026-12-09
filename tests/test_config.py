@@ -40,7 +40,7 @@ def test_get_settings_defaults(monkeypatch: pytest.MonkeyPatch):
         monkeypatch.delenv(key, raising=False)
 
     settings = get_settings()
-    assert settings.llm_model == "gemini-2.5-flash"
+    assert settings.llm_model == "gemini-flash-latest"
     assert settings.review_language == "fr"
     assert settings.review_event == "COMMENT"
     assert settings.max_inline_comments == 15
@@ -59,11 +59,11 @@ def test_get_settings_invalid_review_event_falls_back_to_comment(monkeypatch: py
 def test_build_adk_model_native_gemini(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("GEMINI_API_KEY", "my-gemini-key")
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    monkeypatch.setenv("LLM_MODEL", "gemini-2.5-pro")
+    monkeypatch.setenv("LLM_MODEL", "gemini-pro-latest")
     monkeypatch.delenv("LLM_API_BASE", raising=False)
 
     model = build_adk_model(get_settings())
-    assert model == "gemini-2.5-pro"
+    assert model == "gemini-pro-latest"
     assert os.environ["GOOGLE_API_KEY"] == "my-gemini-key"
 
 

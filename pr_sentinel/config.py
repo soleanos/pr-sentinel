@@ -55,7 +55,7 @@ def normalize_gemini_env() -> None:
 class Settings:
     """Runtime configuration loaded dynamically from environment variables."""
 
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = "gemini-flash-latest"
     llm_api_base: str | None = None
     llm_api_key: str | None = None
     llm_max_output_tokens: int = 8192
@@ -93,7 +93,7 @@ def get_settings() -> Settings:
     api_key = os.getenv("LLM_API_KEY", "").strip() or None
 
     return Settings(
-        llm_model=os.getenv("LLM_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+        llm_model=os.getenv("LLM_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest",
         llm_api_base=api_base,
         llm_api_key=api_key,
         llm_max_output_tokens=_parse_int(os.getenv("LLM_MAX_OUTPUT_TOKENS"), 8192),
