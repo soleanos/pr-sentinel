@@ -1,0 +1,45 @@
+name: Reusable PR Review
+
+on:
+  workflow_call:
+    inputs:
+      model:
+        required: false
+        type: string
+        default: "gemini-2.5-flash"
+      language:
+        required: false
+        type: string
+        default: "fr"
+      review_event:
+        required: false
+        type: string
+        default: "COMMENT"
+      max_comments:
+        required: false
+        type: string
+        default: "15"
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+      LLM_API_KEY:
+        required: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          llm-api-key: ${{ secrets.LLM_API_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          model: ${{ inputs.model }}
+          language: ${{ inputs.language }}
+          review-event: ${{ inputs.review_event }}
+          max-comments: ${{ inputs.max_comments }}
