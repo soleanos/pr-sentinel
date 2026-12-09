@@ -90,4 +90,8 @@ runs:
           echo "::error::Could not determine Pull Request number. Pass 'pr-number' explicitly."
           exit 1
         fi
+        if [[ "$LLM_MODEL" == gemini-* ]] && [[ -z "$LLM_API_BASE" ]] && [[ -z "$GEMINI_API_KEY" ]]; then
+          echo "::error::GEMINI_API_KEY is missing. Add it in Settings -> Secrets and variables -> Actions -> New repository secret (GEMINI_API_KEY)."
+          exit 1
+        fi
         pr-sentinel review "${{ github.repository }}" "$PR_NUM"
