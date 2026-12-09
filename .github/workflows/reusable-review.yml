@@ -33,8 +33,7 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./
+      - uses: soleanos/pr-sentinel@main
         with:
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           llm-api-key: ${{ secrets.LLM_API_KEY }}
